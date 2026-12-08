@@ -10,7 +10,7 @@
   <script defer src="./gallery.js"></script>
 </head>
 <body>
-  <main class="gallery" aria-labelledby="title" aria-describedby="directions">
+  <main class="gallery" aria-label="자연의 조합">
     <div class="photos">
       <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.webp" alt="" fetchpriority="high"></button>
       <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.webp" alt="" fetchpriority="high"></button>
@@ -19,16 +19,19 @@
       <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.webp" alt="" fetchpriority="high"></button>
       <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.webp" alt="" fetchpriority="high"></button>
     </div>
-    <header class="heading">
-      <h1 id="title">자연의 조합</h1>
-    </header>
-    <footer class="controls">
-      <p id="directions">사진을 눌러 장면을 바꿔보세요.</p>
-      <div class="actions">
-        <button type="button" id="auto" aria-pressed="false">자동 모드</button>
-        <button type="button" id="shuffle">전체 섞기</button>
-      </div>
-    </footer>
+    <div class="controls" role="group" aria-label="사진 조작">
+      <button type="button" id="auto" aria-label="자동 모드" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="play-icon" d="M9 5.5 19 12 9 18.5Z"/>
+          <path class="pause-icon" d="M9 6v12m6-12v12"/>
+        </svg>
+      </button>
+      <button type="button" id="shuffle" aria-label="전체 섞기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 6h2.5c1.65 0 2.88.91 4.02 2.52M3 18h2.5c2.28 0 3.82-1.74 5.35-4.43l2.3-4.14C14.68 6.74 16.22 6 18.5 6H21m-3-3 3 3-3 3m-4.8 5.7C14.74 17 16.3 18 18.5 18H21m-3-3 3 3-3 3"/>
+        </svg>
+      </button>
+    </div>
     <p id="status" class="visually-hidden" role="status"></p>
   </main>
 </body>
