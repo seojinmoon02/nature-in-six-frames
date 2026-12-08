@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d2d2d">
+  <meta name="description" content="흑백 자연 사진 여섯 장을 한 화면에서 자유롭게 조합하세요.">
+  <title>자연의 조합</title>
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <main class="gallery" aria-labelledby="title" aria-describedby="directions">
+    <div class="photos">
+      <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.webp" alt="" fetchpriority="high"></button>
+      <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.webp" alt="" fetchpriority="high"></button>
+      <button type="button" class="photo" aria-label="물결 사진 바꾸기"><img src="./images/ripples.webp" alt="" fetchpriority="high"></button>
+      <button type="button" class="photo" aria-label="아카시아 사진 바꾸기"><img src="./images/acacia.webp" alt="" fetchpriority="high"></button>
+      <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.webp" alt="" fetchpriority="high"></button>
+      <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.webp" alt="" fetchpriority="high"></button>
+    </div>
+    <header class="heading">
+      <h1 id="title">자연의 조합</h1>
+    </header>
+    <footer class="controls">
+      <p id="directions">사진을 눌러 장면을 바꿔보세요.</p>
+      <button type="button" id="shuffle">전체 섞기</button>
+    </footer>
+    <p id="status" class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>
