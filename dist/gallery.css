@@ -119,7 +119,14 @@ h1 {
   text-shadow: 0 1px 5px #000a;
 }
 
-#shuffle {
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
   pointer-events: auto;
   border: 1px solid #faf9f698;
   border-radius: 999px;
@@ -134,10 +141,31 @@ h1 {
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-#shuffle:hover,
-#shuffle:focus-visible {
+.actions button:hover,
+.actions button:focus-visible,
+.actions button[aria-pressed="true"] {
   background: #faf9f6;
   color: #242424;
+}
+
+#auto::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline-end: 0.5em;
+  vertical-align: 0.1em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+#auto[aria-pressed="true"]::before { background: currentColor; }
+
+@media (max-width: 30rem) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .visually-hidden {

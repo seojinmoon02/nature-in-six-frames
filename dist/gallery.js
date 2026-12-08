@@ -15,9 +15,12 @@ const photos = [
 
 const panels = [...document.querySelectorAll(".photo")];
 const status = document.querySelector("#status");
+const autoButton = document.querySelector("#auto");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const autoInterval = 2500;
 let displayed = photos.slice(0, panels.length);
 let updating = false;
+let autoMode = null;
 
 function choosePhoto(excluded) {
   const options = photos.filter(photo => !excluded.includes(photo));
@@ -31,7 +34,7 @@ function loadPhoto(photo) {
   return image.decode().then(() => image);
 }
 
-async function showPhotos(next) {
+async function showPhotos(next, autoSignal) {
   updating = true;
   const changes = next.flatMap((photo, index) =>
     photo === displayed[index] ? [] : [{ photo, index }],
@@ -39,6 +42,8 @@ async function showPhotos(next) {
 
   try {
     const images = await Promise.all(changes.map(({ photo }) => loadPhoto(photo)));
+    if (autoSignal && (autoSignal.aborted || document.hidden)) return;
+
     changes.forEach(({ photo, index }, changeIndex) => {
       const panel = panels[index];
       const previous = panel.lastElementChild;
@@ -57,23 +62,51 @@ async function showPhotos(next) {
       }
     });
     displayed = next;
-    status.textContent = changes.length === 1
-      ? `${changes[0].photo.label} 사진으로 변경되었습니다.`
-      : "사진 여섯 장을 모두 바꿨습니다.";
+    if (!autoSignal) {
+      status.textContent = changes.length === 1
+        ? `${changes[0].photo.label} 사진으로 변경되었습니다.`
+        : "사진 여섯 장을 모두 바꿨습니다.";
+    }
   } catch {
-    status.textContent = "사진을 불러오는 중 문제가 발생했습니다. 다시 눌러주세요.";
+    if (!autoSignal) {
+      status.textContent = "사진을 불러오는 중 문제가 발생했습니다. 다시 눌러주세요.";
+    }
   } finally {
     updating = false;
   }
 }
 
+function changePanel(index, autoSignal) {
+  if (updating) return;
+  const next = [...displayed];
+  next[index] = choosePhoto(displayed);
+  showPhotos(next, autoSignal);
+}
+
 panels.forEach((panel, index) => {
-  panel.addEventListener("click", () => {
-    if (updating) return;
-    const next = [...displayed];
-    next[index] = choosePhoto(displayed);
-    showPhotos(next);
-  });
+  panel.addEventListener("click", () => changePanel(index));
+});
+
+autoButton.addEventListener("click", () => {
+  if (autoMode) {
+    autoMode.controller.abort();
+    clearInterval(autoMode.timer);
+    autoMode = null;
+    autoButton.setAttribute("aria-pressed", "false");
+    return;
+  }
+
+  const controller = new AbortController();
+  let index = Math.floor(Math.random() * panels.length);
+  const advance = () => {
+    if (document.hidden || updating) return;
+    changePanel(index, controller.signal);
+    const offset = 1 + Math.floor(Math.random() * (panels.length - 1));
+    index = (index + offset) % panels.length;
+  };
+  autoMode = { controller, timer: setInterval(advance, autoInterval) };
+  autoButton.setAttribute("aria-pressed", "true");
+  advance();
 });
 
 document.querySelector("#shuffle").addEventListener("click", () => {

@@ -7,7 +7,7 @@
   <meta name="description" content="흑백 자연 사진 여섯 장을 한 화면에서 자유롭게 조합하세요.">
   <title>자연의 조합</title>
   <link rel="stylesheet" href="./gallery.css">
-  <script type="module" src="./gallery.js"></script>
+  <script defer src="./gallery.js"></script>
 </head>
 <body>
   <main class="gallery" aria-labelledby="title" aria-describedby="directions">
@@ -24,7 +24,10 @@
     </header>
     <footer class="controls">
       <p id="directions">사진을 눌러 장면을 바꿔보세요.</p>
-      <button type="button" id="shuffle">전체 섞기</button>
+      <div class="actions">
+        <button type="button" id="auto" aria-pressed="false">자동 모드</button>
+        <button type="button" id="shuffle">전체 섞기</button>
+      </div>
     </footer>
     <p id="status" class="visually-hidden" role="status"></p>
   </main>
