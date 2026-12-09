@@ -11,8 +11,8 @@ const photos = [
   },
   {
     file: "ripples", label: "물결",
-    factKo: "물결은 에너지를 멀리 전하지만, 물 위의 잎은 그 자리에서 오르내리기도 해요.",
-    factEn: "Waves can carry energy far while a floating leaf bobs in place.",
+    factKo: "물결이 햇빛을 굴절시키고 한곳에 모으면, 물속에 움직이는 밝은 줄무늬가 생겨요.",
+    factEn: "Ripples bend and focus sunlight into moving bands of light.",
   },
   {
     file: "acacia", label: "아카시아",
@@ -50,14 +50,54 @@ const photos = [
     factEn: "Elephants use rumbles too low for humans to hear to communicate over long distances.",
   },
   {
-    file: "oak", label: "참나무",
-    factKo: "어치가 땅에 숨겨둔 도토리 중 일부는 그 자리에서 싹을 틔워요.",
-    factEn: "Some of the acorns that jays bury sprout right where they’re hidden.",
+    file: "old-tree", label: "고목",
+    factKo: "오래된 나무의 빈 구멍은 새나 박쥐가 쉴 수 있는 공간이 돼요.",
+    factEn: "Hollows in old trees offer shelter to birds and bats.",
   },
   {
-    file: "swan", label: "백조",
-    factKo: "백조의 깃털 사이에 갇힌 공기는 찬물 위에서도 체온을 지켜줘요.",
-    factEn: "Air trapped between a swan’s feathers helps keep it warm on cold water.",
+    file: "hippos", label: "하마",
+    factKo: "하마의 눈과 콧구멍은 머리 위쪽에 있어 몸을 물에 담근 채로 보고 숨 쉴 수 있어요.",
+    factEn: "A hippo’s high-set eyes and nostrils let it see and breathe while mostly underwater.",
+  },
+  {
+    file: "grazing-cattle", label: "풀을 뜯는 소",
+    factKo: "소는 풀을 한번 삼켰다가 입으로 다시 올려 더 잘게 씹어요.",
+    factEn: "Cattle bring swallowed grass back up to chew it more thoroughly.",
+  },
+  {
+    file: "meadow-flowers", label: "초원의 꽃",
+    factKo: "데이지처럼 보이는 꽃 중에는 작은 꽃 수십 개가 모여 한 송이처럼 보이는 것도 있어요.",
+    factEn: "Some daisy-like flowers are clusters of tiny florets that look like one bloom.",
+  },
+  {
+    file: "cattle", label: "소 떼",
+    factKo: "소의 눈은 머리 양쪽에 있어 고개를 돌리지 않고도 넓은 범위를 볼 수 있어요.",
+    factEn: "Eyes on the sides of their heads give cattle a wide field of view.",
+  },
+  {
+    file: "antelope", label: "영양",
+    factKo: "영양의 뿔은 뼈를 감싼 케라틴으로 이루어져 있어요. 손톱을 만드는 물질과 같아요.",
+    factEn: "Antelope horns have a bony core sheathed in keratin, the same material as fingernails.",
+  },
+  {
+    file: "grass-horizon", label: "지평선의 풀",
+    factKo: "많은 풀은 밑동에서 새 잎이 자라서, 끝이 뜯겨도 다시 길어질 수 있어요.",
+    factEn: "Many grasses grow from the base, so they can regrow after being grazed.",
+  },
+  {
+    file: "lion", label: "사자",
+    factKo: "수사자의 갈기 색은 저마다 달라요. 나이가 들면서 더 짙어지기도 해요.",
+    factEn: "Male lions vary in mane color, and their manes can darken with age.",
+  },
+  {
+    file: "wool", label: "복슬복슬한 털",
+    factKo: "곱슬곱슬한 털은 사이사이에 공기를 가둬 몸의 열이 빠져나가는 속도를 늦춰요.",
+    factEn: "Crimped fleece traps air, slowing the loss of body heat.",
+  },
+  {
+    file: "cloud-light", label: "구름 사이의 빛",
+    factKo: "구름 속 작은 물방울은 빛을 여러 방향으로 흩뜨려 빛이 번지는 것처럼 보여요.",
+    factEn: "Tiny droplets scatter light in many directions, giving clouds a soft glow.",
   },
 ];
 
@@ -79,7 +119,7 @@ function choosePhoto(excluded) {
 function loadPhoto(photo) {
   const image = new Image();
   image.alt = "";
-  image.src = `./images/${photo.file}.webp`;
+  image.src = `./images/${photo.file}.jpg`;
   return image.decode().then(() => image);
 }
 

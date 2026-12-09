@@ -122,6 +122,8 @@ body {
   pointer-events: none;
 }
 
+.photo img[src$="/hippos.jpg"] { object-position: 72% center; }
+
 @media (hover: hover) {
   .photo:hover .photo-card { transform: rotateY(180deg); }
 }
