@@ -75,35 +75,11 @@ button, textarea, input { font: inherit; }
   text-underline-offset: .24em;
 }
 
-.hero-intro {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: clamp(2rem, 5.1vw, 5.25rem) clamp(1.2rem, 3.3vw, 3rem);
-}
-
-.hero h1,
 .specimen-heading h1 {
-  font-size: clamp(4.7rem, 10.9vw, 10.25rem);
   line-height: .86;
   letter-spacing: -.055em;
 }
 
-.hero-message {
-  display: grid;
-  gap: .55rem;
-  max-width: 20rem;
-  padding-block-end: .2rem;
-}
-
-.hero-tagline {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  line-height: 1.4;
-  word-break: keep-all;
-}
-
-.hero-summary,
 .sett-section p {
   font-size: 1rem;
   line-height: 1.7;
@@ -111,13 +87,23 @@ button, textarea, input { font: inherit; }
   word-break: keep-all;
 }
 
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  min-height: 20rem;
+  background: #dadada;
+}
+
 .hero-image {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(18rem, 44vw, 41rem);
-  background: #d4d4d4;
+  height: 100%;
   object-fit: cover;
-  object-position: center 65%;
+  object-position: 48% top;
 }
 
 .hero-image,
@@ -125,8 +111,100 @@ button, textarea, input { font: inherit; }
   filter: grayscale(1);
 }
 
+.hero-wordmark {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(.35rem, .59vw, 1rem);
+  color: #f8f8f4;
+  font-family: var(--font);
+  font-size: min(25.05vw, 65vh);
+  font-size: min(25.05vw, 65svh);
+  line-height: .8;
+  font-kerning: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cover-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.cover-mark {
+  position: absolute;
+  top: clamp(1.25rem, 3.35vw, 4.5rem);
+  left: 50%;
+  width: clamp(3.5rem, 6.05vw, 8.5rem);
+  transform: translateX(-50%);
+}
+
+.cover-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-menu {
+  --line: clamp(.15625rem, .32vw, .375rem);
+  --line-gap: clamp(.25rem, .52vw, .625rem);
+  position: absolute;
+  z-index: 1;
+  top: clamp(1rem, 2.1vw, 3rem);
+  left: clamp(1rem, 2.45vw, 3.5rem);
+}
+
+.cover-menu summary {
+  display: grid;
+  align-content: center;
+  gap: var(--line-gap);
+  width: clamp(2.75rem, 4.05vw, 5rem);
+  min-height: 2.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.cover-menu summary::-webkit-details-marker { display: none; }
+
+.cover-menu summary span {
+  display: block;
+  width: 100%;
+  height: var(--line);
+  background: var(--ink);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.cover-menu[open] summary span:first-child {
+  transform: translateY(calc(var(--line) + var(--line-gap))) rotate(45deg);
+}
+.cover-menu[open] summary span:nth-child(2) { opacity: 0; }
+.cover-menu[open] summary span:last-child {
+  transform: translateY(calc(-1 * (var(--line) + var(--line-gap)))) rotate(-45deg);
+}
+
+.cover-menu nav {
+  display: grid;
+  gap: .35rem;
+  min-width: min(15.5rem, 100vw - 2rem);
+  margin-top: .85rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.cover-menu nav a {
+  display: block;
+  padding: .6rem 0;
+  text-decoration: none;
+}
+
+.cover-menu nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
 .sett-section {
-  max-width: 65rem;
+  width: calc(100% - 2 * clamp(.75rem, 1.5vw, 1.75rem));
   margin: clamp(4rem, 8vw, 8rem) auto 0;
   scroll-margin-top: 2rem;
 }
@@ -147,6 +225,11 @@ button, textarea, input { font: inherit; }
   font-size: clamp(1.55rem, 3.2vw, 2.75rem);
   line-height: 1.3;
   word-break: keep-all;
+}
+
+.sett-description {
+  display: grid;
+  gap: .65rem;
 }
 
 .sett-offerings {
@@ -329,8 +412,7 @@ button, textarea, input { font: inherit; }
 
 @media (max-width: 40rem) {
   .site-header { min-height: 3.8rem; }
-  .hero-intro { align-items: start; flex-direction: column; gap: 1.2rem; }
-  .hero-image { height: clamp(14rem, 66vw, 25rem); object-position: 86% 65%; }
+  .hero-wordmark { bottom: max(.8rem, env(safe-area-inset-bottom)); }
   .sett-intro { grid-template-columns: 1fr; }
   .sett-offerings p { font-size: .875rem; }
   .type-feature { gap: .75rem; }
@@ -344,5 +426,6 @@ button, textarea, input { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .type-feature { transition: none; }
+  .type-feature,
+  .cover-menu summary span { transition: none; }
 }
