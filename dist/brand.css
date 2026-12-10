@@ -118,15 +118,43 @@ button, textarea, input { font: inherit; }
   right: 1.23%;
   bottom: .59vw;
   bottom: clamp(.35rem, .59vw, 1rem);
+  color: #f8f8f4;
+  font-size: 25.05vw;
+  font-size: min(25.05vw, 65vh);
+  line-height: .8;
+  font-kerning: none;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.hero-wordmark img {
+.hero-wordmark img,
+.hero-wordmark-outline {
   display: block;
   width: 100%;
   max-width: 253vh;
   max-width: 253svh;
   height: auto;
   margin: 0 auto;
+}
+
+.hero-wordmark-outline {
+  position: relative;
+}
+
+.hero-wordmark-outline::before {
+  content: "";
+  display: block;
+  /* Preserve the 3894 × 750 outline ratio without SVG intrinsic sizing. */
+  padding-top: 19.2604%;
+}
+
+.hero-wordmark-outline svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .cover-header {
