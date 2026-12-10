@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f7">
+  <meta name="description" content="thesett base의 글자를 살펴보고 원하는 문장을 입력해 보는 서체 견본.">
+  <title>thesett base — 더셋</title>
+  <link rel="preload" href="../fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../brand.css">
+  <script defer src="./glyphs.js"></script>
+  <script defer src="./specimen.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="../index.html" aria-label="thesett 홈">thesett</a>
+    <nav aria-label="주 메뉴">
+      <a href="../index.html#nature">Nature</a>
+      <a href="./index.html" aria-current="page">Typeface</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="specimen-heading">
+      <h1>thesett base</h1>
+      <p>Regular · Version 2.300</p>
+    </div>
+    <section class="type-tester" aria-label="서체 미리보기">
+      <div class="tester-toolbar">
+        <label for="type-input">직접 입력</label>
+        <div class="size-control">
+          <label for="type-size">크기</label>
+          <input id="type-size" type="range" min="24" max="160" value="96" aria-describedby="size-value">
+          <output id="size-value" for="type-size">96 px</output>
+        </div>
+      </div>
+      <textarea id="type-input" rows="2" spellcheck="false" autocomplete="off" lang="en">Forms in relation.</textarea>
+    </section>
+    <section id="glyphs" aria-labelledby="glyph-title">
+      <div class="section-heading glyph-heading">
+        <h2 id="glyph-title">Glyphs</h2>
+        <div class="glyph-filters" role="group" aria-label="문자 필터">
+          <button type="button" data-glyph-set="letters" aria-pressed="true">기본 알파벳</button>
+          <button type="button" data-glyph-set="symbols" aria-pressed="false">숫자 · 기호</button>
+          <button type="button" data-glyph-set="all" aria-pressed="false">전체</button>
+        </div>
+      </div>
+      <p id="glyph-count" class="glyph-count" role="status"></p>
+      <ul id="glyph-list" class="glyphs" aria-label="서체 글리프"></ul>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="../index.html" aria-label="thesett 홈">thesett</a>
+    <a href="../index.html#nature">Nature</a>
+  </footer>
+</body>
+</html>

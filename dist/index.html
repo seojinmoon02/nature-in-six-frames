@@ -3,36 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2d2d2d">
-  <meta name="description" content="흑백 자연 사진 여섯 장을 한 화면에서 자유롭게 조합하세요.">
-  <title>자연의 조합</title>
+  <meta name="theme-color" content="#f8f8f7">
+  <meta name="description" content="더셋의 서체와 흑백 이미지, 그리고 자연을 조합하는 인터랙션.">
+  <title>thesett — 더셋</title>
+  <link rel="preload" href="./fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./brand.css">
   <link rel="stylesheet" href="./gallery.css">
   <script defer src="./gallery.js"></script>
 </head>
 <body>
-  <main class="gallery" aria-label="자연의 조합">
-    <div class="photos">
-      <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.jpg" alt="" fetchpriority="high"></button>
-      <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.jpg" alt="" fetchpriority="high"></button>
-      <button type="button" class="photo" aria-label="물결 사진 바꾸기"><img src="./images/ripples.jpg" alt="" fetchpriority="high"></button>
-      <button type="button" class="photo" aria-label="아카시아 사진 바꾸기"><img src="./images/acacia.jpg" alt="" fetchpriority="high"></button>
-      <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.jpg" alt="" fetchpriority="high"></button>
-      <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.jpg" alt="" fetchpriority="high"></button>
-    </div>
-    <div class="controls" role="group" aria-label="사진 조작">
-      <button type="button" id="auto" aria-label="자동 모드" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path class="play-icon" d="M9 5.5 19 12 9 18.5Z"/>
-          <path class="pause-icon" d="M9 6v12m6-12v12"/>
-        </svg>
-      </button>
-      <button type="button" id="shuffle" aria-label="전체 섞기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M3 6h2.5c1.65 0 2.88.91 4.02 2.52M3 18h2.5c2.28 0 3.82-1.74 5.35-4.43l2.3-4.14C14.68 6.74 16.22 6 18.5 6H21m-3-3 3 3-3 3m-4.8 5.7C14.74 17 16.3 18 18.5 18H21m-3-3 3 3-3 3"/>
-        </svg>
-      </button>
-    </div>
-    <p id="status" class="visually-hidden" role="status"></p>
+  <header class="site-header shell">
+    <a class="wordmark" href="./index.html" aria-label="thesett 홈">thesett</a>
+    <nav aria-label="주 메뉴">
+      <a href="#nature">Nature</a>
+      <a href="./type/index.html">Typeface</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-intro">
+        <h1 id="home-title">thesett</h1>
+        <p><span>더셋</span>형태와 글자, 자연의 이미지를 엮습니다.</p>
+      </div>
+      <img class="hero-image" src="./images/thesett-fold.webp" width="1536" height="1024" alt="검은 종이와 반투명 종이가 겹쳐진 조형물" fetchpriority="high">
+    </section>
+    <section id="nature" class="nature" aria-labelledby="nature-title">
+      <div class="section-heading">
+        <h2 id="nature-title">Nature in six frames</h2>
+        <p>사진을 눌러 바꾸고, 마우스를 올려 이야기를 읽어보세요.</p>
+      </div>
+      <div class="gallery" aria-labelledby="nature-title">
+        <div class="photos">
+          <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="물결 사진 바꾸기"><img src="./images/ripples.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="아카시아 사진 바꾸기"><img src="./images/acacia.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.jpg" alt="" loading="lazy"></button>
+        </div>
+        <div class="controls" role="group" aria-label="사진 조작">
+          <button type="button" id="auto" aria-label="자동 모드" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path class="play-icon" d="M9 5.5 19 12 9 18.5Z"/>
+              <path class="pause-icon" d="M9 6v12m6-12v12"/>
+            </svg>
+          </button>
+          <button type="button" id="shuffle" aria-label="전체 섞기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M3 6h2.5c1.65 0 2.88.91 4.02 2.52M3 18h2.5c2.28 0 3.82-1.74 5.35-4.43l2.3-4.14C14.68 6.74 16.22 6 18.5 6H21m-3-3 3 3-3 3m-4.8 5.7C14.74 17 16.3 18 18.5 18H21m-3-3 3 3-3 3"/>
+            </svg>
+          </button>
+        </div>
+        <p id="status" class="visually-hidden" role="status"></p>
+      </div>
+    </section>
+    <a class="type-feature" href="./type/index.html">
+      <span class="type-feature-sample" aria-hidden="true">Aa</span>
+      <span class="type-feature-copy"><span class="type-feature-name">thesett base</span><span class="type-feature-action">서체 보기</span></span>
+    </a>
   </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="./index.html" aria-label="thesett 홈">thesett</a>
+    <a href="./type/index.html">Typeface</a>
+  </footer>
 </body>
 </html>
