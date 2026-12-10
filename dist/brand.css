@@ -120,6 +120,11 @@ button, textarea, input { font: inherit; }
   object-position: center 65%;
 }
 
+.hero-image,
+.photo img {
+  filter: grayscale(1);
+}
+
 .sett-section {
   max-width: 65rem;
   margin: clamp(4rem, 8vw, 8rem) auto 0;
