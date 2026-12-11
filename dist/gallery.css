@@ -1,10 +1,11 @@
 .nature-scene {
-  --tile-width: min(100% - clamp(1rem, 5vw, 5rem), 65rem);
+  --tile-width: min(84%, 65rem);
+  --merge-width: calc((100% + var(--tile-width)) / 2);
   --reveal-step: 125ms;
   --reveal-duration: 520ms;
   --frame-duration: 480ms;
   --merge-duration: 880ms;
-  --dissolve-duration: 700ms;
+  --dissolve-duration: 1000ms;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -18,7 +19,7 @@
 .nature-scene::after {
   position: absolute;
   inset-inline: 0;
-  z-index: 4;
+  z-index: 6;
   height: 1px;
   background: var(--ink);
   content: "";
@@ -65,6 +66,66 @@
 
 .nature-panorama { z-index: 3; }
 
+.nature-life,
+.nature-nightfall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nature-life { z-index: 4; }
+
+.nature-nightfall {
+  z-index: 5;
+  background: linear-gradient(180deg, #0c0c0cd1, #080808ab 55%, #06060695);
+  opacity: 0;
+}
+
+.nature-grazer {
+  --graze-angle: 2.4deg;
+  position: absolute;
+  display: block;
+  width: clamp(.65rem, 2.3%, 2.75rem);
+  height: auto;
+  filter: grayscale(1) contrast(.88) brightness(.9) drop-shadow(0 1px 1px #0005);
+  transform: translateX(-50%);
+  transform-origin: center 95%;
+}
+
+.nature-cow { left: 38%; bottom: 7%; }
+
+.nature-horse {
+  --graze-angle: -2.2deg;
+  left: 51%;
+  bottom: 4.5%;
+  width: clamp(.7rem, 2.45%, 3rem);
+}
+
+.nature-flock {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  display: flex;
+  align-items: start;
+  gap: clamp(.3rem, .7vw, .75rem);
+  color: #292929;
+  transform: translateX(38vw);
+}
+
+.nature-bird {
+  display: block;
+  width: clamp(.42rem, 1.2vw, 1.1rem);
+  height: auto;
+}
+
+.nature-bird:nth-child(2) { margin-top: .28rem; }
+.nature-bird:nth-child(3) { margin-top: .12rem; }
+
+.nature-bird-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .nature-scene:is([data-phase="waiting"], [data-phase="revealing"])::before,
   .nature-scene:is([data-phase="waiting"], [data-phase="revealing"])::after {
@@ -79,6 +140,10 @@
     opacity: 1;
   }
 
+  .nature-scene[data-phase]:not([data-phase="panorama"]) .nature-life {
+    visibility: hidden;
+  }
+
   .nature-scene[data-phase="revealing"] .nature-tiles img {
     animation: nature-tile-reveal var(--reveal-duration) cubic-bezier(.2, .7, .35, 1)
       calc(var(--reveal-order, 0) * var(--reveal-step)) both;
@@ -89,24 +154,53 @@
     animation: nature-frame-reveal var(--frame-duration) cubic-bezier(.25, .7, .35, 1) both;
   }
 
+  .nature-scene:is([data-phase="merging"], [data-phase="dissolving"]) :is(.nature-tiles, .nature-blend) {
+    width: var(--merge-width);
+  }
+
   .nature-scene[data-phase="merging"] .nature-tiles {
-    width: 100%;
     transition: width var(--merge-duration) ease-in-out;
   }
 
   .nature-scene[data-phase="merging"] .nature-blend {
-    width: 100%;
     opacity: 1;
     transition: width var(--merge-duration) ease-in-out, opacity var(--merge-duration) ease-in-out;
   }
 
   .nature-scene[data-phase="dissolving"] .nature-blend {
-    width: 100%;
     opacity: 1;
   }
 
   .nature-scene[data-phase="dissolving"] .nature-panorama {
     transition: opacity var(--dissolve-duration) ease-in-out;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-life {
+    animation: nature-life-reveal .7s ease-out both;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-grazer {
+    animation: nature-graze 7s ease-in-out infinite;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-horse {
+    animation-duration: 9s;
+    animation-delay: -2.6s;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-flock {
+    animation: nature-flight 22s linear .6s both;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-bird-wing {
+    animation: nature-wingbeat 1.05s ease-in-out infinite;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-bird:nth-child(2) .nature-bird-wing { animation-delay: -.3s; }
+  .nature-scene[data-phase="panorama"] .nature-bird:nth-child(3) .nature-bird-wing { animation-delay: -.6s; }
+
+  .nature-scene[data-phase="panorama"] .nature-nightfall {
+    animation: nature-nightfall 32s linear both;
   }
 }
 
@@ -124,4 +218,32 @@
 @keyframes nature-frame-reveal {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+@keyframes nature-life-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nature-graze {
+  0%, 100% { transform: translateX(-50%); }
+  55%, 72% { transform: translateX(-50%) rotate(var(--graze-angle)) scaleY(.965); }
+}
+
+@keyframes nature-flight {
+  0% { transform: translate3d(-9vw, .3rem, 0); }
+  34% { transform: translate3d(30vw, 0, 0); }
+  67% { transform: translate3d(68vw, .2rem, 0); }
+  100% { transform: translate3d(106vw, 0, 0); }
+}
+
+@keyframes nature-wingbeat {
+  0%, 100% { transform: scaleY(1.1); }
+  52% { transform: scaleY(.65); }
+}
+
+@keyframes nature-nightfall {
+  0%, 13% { opacity: 0; }
+  58% { opacity: .48; }
+  100% { opacity: .86; }
 }
