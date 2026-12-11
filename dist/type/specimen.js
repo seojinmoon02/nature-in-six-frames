@@ -1,6 +1,7 @@
 const preview = document.querySelector("#type-input");
 const slider = document.querySelector("#type-size");
 const size = document.querySelector("#size-value");
+const alignment = document.querySelector("#type-align");
 const filters = [...document.querySelectorAll("[data-glyph-set]")];
 const list = document.querySelector("#glyph-list");
 const count = document.querySelector("#glyph-count");
@@ -17,9 +18,19 @@ function updateSize() {
   size.value = `${slider.value} px`;
 }
 
-slider.value = Math.min(108, Math.max(40, Math.round(preview.clientWidth * 0.085)));
+function updateAlignment() {
+  preview.style.setProperty("--preview-align", alignment.value);
+}
+
+const editorStyle = getComputedStyle(preview);
+const editorWidth = preview.clientWidth - parseFloat(editorStyle.paddingLeft) - parseFloat(editorStyle.paddingRight);
+slider.value = Math.min(108, Math.max(40, Math.round(editorWidth * 0.085)));
 updateSize();
 slider.addEventListener("input", updateSize);
+if (alignment) {
+  updateAlignment();
+  alignment.addEventListener("change", updateAlignment);
+}
 
 function showGlyphs(filter) {
   const glyphs = sets[filter.dataset.glyphSet];

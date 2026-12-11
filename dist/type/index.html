@@ -1,50 +1,71 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="type-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f7">
-  <meta name="description" content="thesett base의 글자를 살펴보고 원하는 문장을 입력해 보는 서체 견본.">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="데셑의 브랜드 서체 thesett base를 직접 써 보고 지원하는 글자를 살펴보세요.">
   <title>thesett base — THESETT</title>
   <link rel="preload" href="../fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../brand.css?v=specimen">
+  <link rel="stylesheet" href="./specimen.css">
   <script defer src="./glyphs.js"></script>
-  <script defer src="./specimen.js"></script>
+  <script defer src="./specimen.js?v=typeface"></script>
 </head>
 <body>
-  <header class="site-header shell">
-    <a class="wordmark" href="../index.html" aria-label="데셑 홈">THESETT</a>
-    <nav aria-label="주 메뉴">
-      <a href="../index.html#nature">Nature</a>
-      <a href="./index.html" aria-current="page">Typeface</a>
-    </nav>
-  </header>
-  <main class="shell">
-    <div class="specimen-heading">
-      <h1>thesett base</h1>
-      <p>Regular · Version 2.300</p>
+  <header class="type-header">
+    <div class="type-header-inner shell">
+      <a class="type-home" href="../index.html" aria-label="데셑 홈">
+        <img src="../images/thesett-mark.svg" width="112" height="60" alt="">
+      </a>
+      <nav class="type-nav" aria-label="서체 페이지 메뉴" lang="en">
+        <a href="#specimen">Specimen</a>
+        <a href="#test">Try it</a>
+        <a href="#glyphs">Glyphs</a>
+      </nav>
     </div>
-    <section class="type-tester" aria-label="서체 미리보기">
-      <div class="tester-toolbar">
-        <label for="type-input">직접 입력</label>
-        <div class="size-control">
-          <label for="type-size">크기</label>
-          <input id="type-size" type="range" min="24" max="160" value="96" aria-describedby="size-value">
-          <output id="size-value" for="type-size">96 px</output>
+  </header>
+  <main class="type-content shell">
+    <section id="specimen" class="type-hero" aria-labelledby="specimen-title">
+      <div class="type-intro">
+        <p class="type-style" lang="en">Regular <span>Version 2.300</span></p>
+        <h1 id="specimen-title" lang="en">thesett<br>base</h1>
+        <p class="type-description">데셑의 브랜드 서체로, 굵은 획과 둥근 모서리가 특징입니다.</p>
+      </div>
+      <div class="type-letter" lang="en" aria-hidden="true"><span>Aa</span></div>
+    </section>
+    <section id="test" class="type-section" aria-labelledby="test-title">
+      <div class="type-test-header">
+        <h2 id="test-title" lang="en">Try it</h2>
+        <div class="tester-toolbar">
+          <div class="size-control">
+            <label for="type-size">크기</label>
+            <input id="type-size" type="range" min="24" max="160" value="96" aria-describedby="size-value">
+            <output id="size-value" for="type-size">96 px</output>
+          </div>
+          <div class="align-control">
+            <label for="type-align">정렬</label>
+            <select id="type-align">
+              <option value="left">왼쪽</option>
+              <option value="center">가운데</option>
+              <option value="right">오른쪽</option>
+            </select>
+          </div>
         </div>
       </div>
-      <textarea id="type-input" rows="2" spellcheck="false" autocomplete="off" lang="en">Forms in relation.</textarea>
+      <p id="editor-label" class="editor-label">텍스트를 눌러 직접 입력해 보세요.</p>
+      <div id="type-input" class="type-editor" contenteditable="plaintext-only" role="textbox" aria-labelledby="editor-label" aria-multiline="true" spellcheck="false" lang="en">set, sett, settle.</div>
     </section>
-    <section id="glyphs" aria-labelledby="glyph-title">
-      <div class="section-heading glyph-heading">
-        <h2 id="glyph-title">Glyphs</h2>
+    <section id="glyphs" class="type-section type-glyphs" aria-labelledby="glyph-title">
+      <div class="glyph-sidebar">
+        <h2 id="glyph-title" lang="en">Glyphs</h2>
         <div class="glyph-filters" role="group" aria-label="문자 필터">
           <button type="button" data-glyph-set="letters" aria-pressed="true">기본 알파벳</button>
           <button type="button" data-glyph-set="symbols" aria-pressed="false">숫자 · 기호</button>
           <button type="button" data-glyph-set="all" aria-pressed="false">전체</button>
         </div>
+        <p id="glyph-count" class="glyph-count" role="status"></p>
       </div>
-      <p id="glyph-count" class="glyph-count" role="status"></p>
       <ul id="glyph-list" class="glyphs" aria-label="서체 글리프"></ul>
     </section>
   </main>
