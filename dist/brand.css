@@ -105,6 +105,92 @@ button, textarea, input { font: inherit; }
   filter: grayscale(1);
 }
 
+.hero-intro-marquee {
+  position: absolute;
+  top: 19%;
+  top: max(19%, 7vw);
+  right: 0;
+  left: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .5rem;
+  padding-inline: clamp(.875rem, 2.45vw, 3.5rem);
+  color: #9b201e;
+  font-size: clamp(.75rem, .95vw, 1rem);
+  line-height: 1.35;
+}
+
+.hero-intro-viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hero-intro-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr) minmax(0, .65fr);
+  align-items: start;
+  gap: .65rem clamp(1rem, 5vw, 6rem);
+}
+
+.hero-intro-copy p:first-child { max-width: 30rem; }
+.hero-intro-copy[aria-hidden="true"],
+.hero-intro-motion[hidden] { display: none; }
+
+.hero-intro-motion {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hero-intro-motion svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.hero-intro-motion[aria-pressed="false"] .intro-play-icon,
+.hero-intro-motion[aria-pressed="true"] .intro-pause-icon { display: none; }
+
+@media (max-width: 40rem) {
+  .hero-intro-marquee {
+    top: max(4.35rem, 16%);
+    text-shadow: 0 0 .45rem var(--paper);
+  }
+  .hero-intro-copy { grid-template-columns: 1fr 1fr; }
+  .hero-intro-copy p:first-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro-marquee.is-moving .hero-intro-track {
+    display: flex;
+    width: max-content;
+    animation: hero-intro-scroll 58s linear 1.25s infinite;
+  }
+
+  .hero-intro-marquee.is-moving .hero-intro-copy {
+    display: grid;
+    flex: none;
+    width: max(100vw, 37rem);
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr) minmax(0, .65fr);
+    padding-inline-end: clamp(1rem, 5vw, 6rem);
+  }
+  .hero-intro-marquee.is-moving .hero-intro-copy p:first-child { grid-column: auto; }
+  .hero-intro-marquee.is-moving .hero-intro-motion:not([hidden]) { display: grid; }
+  .hero-intro-marquee.is-paused .hero-intro-track { animation-play-state: paused; }
+}
+
+@keyframes hero-intro-scroll {
+  to { transform: translateX(-50%); }
+}
+
 .hero-wordmark {
   position: absolute;
   left: 14%;

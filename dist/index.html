@@ -7,9 +7,9 @@
   <meta name="description" content="THESETT(데셑)은 일하는 환경과 마음가짐을 정돈하는 브랜드입니다. 자연에서 영감을 얻은 키트와 모듈러 제품으로 나만의 작업 기반을 만드세요.">
   <title>THESETT — 데셑</title>
   <link rel="preload" href="./fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./brand.css?v=compact-cover">
+  <link rel="stylesheet" href="./brand.css?v=cover-intro">
   <link rel="stylesheet" href="./gallery.css">
-  <script defer src="./cover.js"></script>
+  <script defer src="./cover.js?v=cover-intro"></script>
   <script defer src="./gallery.js"></script>
 </head>
 <body>
@@ -37,6 +37,23 @@
           </svg>
         </span>
       </h1>
+      <div class="hero-intro-marquee" lang="en">
+        <div class="hero-intro-viewport">
+          <div class="hero-intro-track" id="hero-intro-track">
+            <div class="hero-intro-copy">
+              <p>hi, we make the 'sett'. A quiet nest for your desk. Inside you can feel the nature, be where ever you want. work in your dreams.</p>
+              <p>set your desk,<br>make your sett,<br>settle down.</p>
+              <p>set, sett, settle.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="hero-intro-motion" aria-label="Pause introduction" aria-pressed="false" aria-controls="hero-intro-track" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path class="intro-pause-icon" d="M9 6v12m6-12v12"/>
+            <path class="intro-play-icon" d="M9 5.5 19 12 9 18.5Z"/>
+          </svg>
+        </button>
+      </div>
     </section>
     <div class="shell">
       <section id="nature" class="nature" aria-labelledby="nature-title">
