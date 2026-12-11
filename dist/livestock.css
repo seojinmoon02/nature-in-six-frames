@@ -29,6 +29,41 @@
   width: clamp(1rem, 3.65%, 3.35rem);
 }
 
+.nature-cow--left {
+  --graze-period: 6.7s;
+  --graze-delay: -2.8s;
+  left: 26.25%;
+  bottom: 4%;
+  width: clamp(.75rem, 2.85%, 2.65rem);
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.nature-cow--right {
+  --graze-period: 7.9s;
+  --graze-delay: -5.9s;
+  left: 44.5%;
+  bottom: 8.5%;
+  width: clamp(.7rem, 2.65%, 2.45rem);
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.nature-horse--left {
+  --graze-period: 8.4s;
+  --graze-delay: -6.5s;
+  left: 32%;
+  bottom: 5.5%;
+  width: clamp(.825rem, 2.95%, 2.75rem);
+}
+
+.nature-horse--right {
+  --graze-period: 6.5s;
+  --graze-delay: -1.6s;
+  left: 56.75%;
+  bottom: 7.2%;
+  width: clamp(.825rem, 2.75%, 2.55rem);
+  transform: translateX(-50%) scaleX(-1);
+}
+
 .nature-grazer-body {
   display: block;
   width: 100%;
