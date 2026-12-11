@@ -73,7 +73,12 @@ async function playNatureSequence() {
     await waitForNature(natureDuration("--merge-duration") + 50);
     if (await grasslandReady) {
       setNaturePhase("dissolving");
-      await waitForNature(natureDuration("--dissolve-duration") + 50);
+      const transitions = typeof grassland.getAnimations === "function" ? grassland.getAnimations() : [];
+      if (transitions.length) {
+        await Promise.allSettled(transitions.map(transition => transition.finished));
+      } else {
+        await waitForNature(natureDuration("--dissolve-duration") + 100);
+      }
       setNaturePhase("panorama");
     }
   } catch {

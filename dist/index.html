@@ -8,9 +8,10 @@
   <title>THESETT — 데셑</title>
   <link rel="preload" href="./fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./brand.css?v=valley-life">
-  <link rel="stylesheet" href="./gallery.css?v=valley-life">
+  <link rel="stylesheet" href="./gallery.css?v=night-cycle">
+  <link rel="stylesheet" href="./livestock.css">
   <script defer src="./cover.js?v=valley-life"></script>
-  <script defer src="./panorama.js"></script>
+  <script defer src="./panorama.js?v=night-cycle"></script>
 </head>
 <body>
   <header class="cover-header">
@@ -61,8 +62,14 @@
       <canvas class="nature-blend" aria-hidden="true"></canvas>
       <img class="nature-panorama" src="./images/thesett-valley.png" width="2400" height="745" alt="산과 들판이 펼쳐진 흑백 풍경" loading="lazy">
       <div class="nature-life" aria-hidden="true">
-        <img class="nature-grazer nature-cow" src="./images/valley-cow.webp" width="410" height="255" alt="" loading="lazy">
-        <img class="nature-grazer nature-horse" src="./images/valley-horse.webp" width="430" height="312" alt="" loading="lazy">
+        <span class="nature-grazer nature-cow">
+          <img class="nature-grazer-body" src="./images/valley-cow.webp" width="410" height="255" alt="" loading="lazy">
+          <img class="nature-grazer-head" src="./images/valley-cow.webp" width="410" height="255" alt="" loading="lazy">
+        </span>
+        <span class="nature-grazer nature-horse">
+          <img class="nature-grazer-body" src="./images/valley-horse.webp" width="430" height="312" alt="" loading="lazy">
+          <img class="nature-grazer-head" src="./images/valley-horse.webp" width="430" height="312" alt="" loading="lazy">
+        </span>
         <div class="nature-flock">
           <svg class="nature-bird" viewBox="0 0 24 12" focusable="false">
             <path class="nature-bird-wing" d="M12 8C8 4 4 2 0 2c3 2 6 5 10 7l2 1 2-1c4-2 7-5 10-7-4 0-8 2-12 6Z"/>
@@ -78,7 +85,14 @@
           </svg>
         </div>
       </div>
-      <div class="nature-nightfall" aria-hidden="true"></div>
+      <div class="nature-nightfall" aria-hidden="true">
+        <div class="nature-night-sky">
+          <span class="nature-star"></span><span class="nature-star"></span><span class="nature-star"></span>
+          <span class="nature-star"></span><span class="nature-star"></span><span class="nature-star"></span>
+          <span class="nature-star"></span><span class="nature-star"></span><span class="nature-star"></span>
+          <span class="nature-star"></span><span class="nature-star"></span><span class="nature-star"></span>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer shell">
