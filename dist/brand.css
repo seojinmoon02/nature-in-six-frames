@@ -13,14 +13,14 @@
   --muted: #5c5c5a;
   --rule: #d4d3d0;
   --font: "thesett base", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-  --cover-header-height: 3.75rem;
+  --cover-header-height: 2.75rem;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
 }
 
 @supports (height: clamp(1px, 2px, 3px)) {
-  :root { --cover-header-height: clamp(3.75rem, 4.8vw, 5.25rem); }
+  :root { --cover-header-height: clamp(2.75rem, 3.2vw, 3.5rem); }
 }
 
 :root.landing-page {
@@ -112,8 +112,7 @@ button, textarea, input { font: inherit; }
   object-position: 48% top;
 }
 
-.hero-image,
-.photo img {
+.hero-image {
   filter: grayscale(1);
 }
 
@@ -269,11 +268,11 @@ button, textarea, input { font: inherit; }
 
 .cover-mark {
   display: grid;
-  width: 4.5rem;
-  width: clamp(4.5rem, 6.8vw, 7.5rem);
-  height: calc(var(--cover-header-height) - 1rem);
+  width: 3.8125rem;
+  width: clamp(3.8125rem, 4.5vw, 4.75rem);
+  height: var(--cover-header-height);
   place-items: center;
-  padding: .375rem .5rem;
+  padding: .25rem .5rem;
 }
 
 .cover-mark img {
@@ -285,8 +284,8 @@ button, textarea, input { font: inherit; }
 }
 
 .cover-menu {
-  --line: .1875rem;
-  --line-gap: .25rem;
+  --line: .125rem;
+  --line-gap: .1875rem;
   position: absolute;
   z-index: 1;
   top: calc((var(--cover-header-height) - 2.75rem) / 2);
@@ -296,8 +295,8 @@ button, textarea, input { font: inherit; }
 
 @supports (width: clamp(1px, 2px, 3px)) {
   .cover-menu {
-    --line: clamp(.125rem, .18vw, .25rem);
-    --line-gap: clamp(.1875rem, .32vw, .375rem);
+    --line: clamp(.125rem, .14vw, .15625rem);
+    --line-gap: clamp(.1875rem, .24vw, .25rem);
   }
 }
 
@@ -314,14 +313,17 @@ button, textarea, input { font: inherit; }
 }
 
 .cover-mark:focus-visible,
-.cover-menu summary:focus-visible { outline-color: #fff; }
+.cover-menu summary:focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
+}
 
 .cover-menu summary::-webkit-details-marker { display: none; }
 
 .cover-menu summary span {
   display: block;
-  width: 1.375rem;
-  width: clamp(1.375rem, 1.9vw, 2.125rem);
+  width: 1.125rem;
+  width: clamp(1.125rem, 1.3vw, 1.375rem);
   height: var(--line);
   background: currentColor;
   transition: transform 180ms ease, opacity 180ms ease;
@@ -359,12 +361,6 @@ button, textarea, input { font: inherit; }
 .cover-menu nav a:hover {
   text-decoration: underline;
   text-underline-offset: .24em;
-}
-
-.nature {
-  max-width: 65rem;
-  margin: clamp(4.5rem, 9vw, 9rem) auto clamp(4.5rem, 9vw, 8rem);
-  scroll-margin-top: 2rem;
 }
 
 .section-heading {
