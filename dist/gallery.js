@@ -101,7 +101,12 @@ const photos = [
   },
 ];
 
-const panels = [...document.querySelectorAll(".photo")];
+const gallery = document.querySelector(".gallery");
+const stage = gallery.querySelector(".gallery-stage");
+const panels = [...gallery.querySelectorAll(".photo")];
+const panoramaReturn = gallery.querySelector(".panorama-return");
+const panorama = gallery.querySelector(".gallery-panorama");
+const replayButton = document.querySelector("#panorama-replay");
 const status = document.querySelector("#status");
 const autoButton = document.querySelector("#auto");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -110,6 +115,7 @@ const autoInterval = 2500;
 let displayed = photos.slice(0, panels.length);
 let updating = false;
 let autoMode = null;
+let sequence = 0;
 
 function choosePhoto(excluded) {
   const options = photos.filter(photo => !excluded.includes(photo));
@@ -130,6 +136,110 @@ function isReading(panel) {
 function writeFact(fact, photo) {
   fact.firstElementChild.textContent = photo.factKo;
   fact.lastElementChild.textContent = photo.factEn;
+}
+
+function setGalleryPhase(phase) {
+  gallery.dataset.phase = phase;
+  for (const panel of panels) panel.disabled = phase !== "photos";
+  panoramaReturn.hidden = phase !== "merging" && phase !== "panorama";
+  panoramaReturn.disabled = phase !== "panorama";
+}
+
+function returnToPhotos() {
+  sequence += 1;
+  setGalleryPhase("photos");
+}
+
+function visibleImages() {
+  return panels.map(panel => panel.querySelector(".photo-front").lastElementChild);
+}
+
+function paintPanorama(images) {
+  const { width, height } = stage.getBoundingClientRect();
+  const density = Math.min(window.devicePixelRatio || 1, 2);
+  panorama.width = Math.max(1, Math.round(width * density));
+  panorama.height = Math.max(1, Math.round(height * density));
+  const output = panorama.getContext("2d");
+  const tile = document.createElement("canvas");
+  tile.height = panorama.height;
+  const layer = tile.getContext("2d");
+  if (!output || !layer) throw new Error("Panorama canvas unavailable");
+  output.fillStyle = "#000";
+  output.fillRect(0, 0, panorama.width, panorama.height);
+
+  const tileWidth = panorama.width / images.length;
+  const overlap = tileWidth * 0.24;
+  images.forEach((image, index) => {
+    const left = Math.round(index === 0 ? 0 : index * tileWidth - overlap);
+    const right = Math.round(index === images.length - 1 ? panorama.width : (index + 1) * tileWidth + overlap);
+    tile.width = right - left;
+    layer.imageSmoothingQuality = "high";
+    const scale = Math.max(tile.width / image.naturalWidth, tile.height / image.naturalHeight);
+    const scaledWidth = image.naturalWidth * scale;
+    const scaledHeight = image.naturalHeight * scale;
+    const focalX = image.src.endsWith("/hippos.jpg") ? 0.72 : 0.5;
+    layer.drawImage(
+      image, (tile.width - scaledWidth) * focalX, (tile.height - scaledHeight) / 2, scaledWidth, scaledHeight,
+    );
+
+    if (index > 0) {
+      // Feather the incoming photo over the preceding one at each seam.
+      const overlapEnd = Math.round(index * tileWidth + overlap) - left - 1;
+      const feather = layer.createLinearGradient(0, 0, Math.max(1, overlapEnd), 0);
+      feather.addColorStop(0, "transparent");
+      feather.addColorStop(1, "#000");
+      layer.globalCompositeOperation = "destination-in";
+      layer.fillStyle = feather;
+      layer.fillRect(0, 0, tile.width, tile.height);
+    }
+    output.drawImage(tile, left, 0);
+  });
+}
+
+function duration(name) {
+  return parseFloat(getComputedStyle(gallery).getPropertyValue(name)) || 0;
+}
+
+function waitForPhase(milliseconds) {
+  return new Promise(resolve => setTimeout(resolve, milliseconds));
+}
+
+function stopAutoMode() {
+  if (!autoMode) return;
+  autoMode.controller.abort();
+  clearInterval(autoMode.timer);
+  autoMode = null;
+  autoButton.setAttribute("aria-pressed", "false");
+}
+
+async function playPanorama() {
+  if (updating) return;
+  stopAutoMode();
+  const run = ++sequence;
+  setGalleryPhase("waiting");
+  const images = visibleImages();
+  try {
+    await Promise.all(images.map(image => image.decode()));
+    if (run !== sequence) return;
+
+    if (!reducedMotion.matches) {
+      setGalleryPhase("revealing");
+      const revealTime = duration("--reveal-duration") + duration("--reveal-step") * (panels.length - 1);
+      await waitForPhase(revealTime + 300);
+      if (run !== sequence) return;
+    }
+
+    paintPanorama(images);
+    if (!reducedMotion.matches) {
+      setGalleryPhase("merging");
+      await waitForPhase(duration("--merge-duration"));
+      if (run !== sequence) return;
+    }
+    setGalleryPhase("panorama");
+    status.textContent = "사진 여섯 장이 한 장의 파노라마로 이어졌습니다.";
+  } catch {
+    if (run === sequence) returnToPhotos();
+  }
 }
 
 async function showPhotos(next, autoSignal) {
@@ -203,18 +313,44 @@ panels.forEach((panel, index) => {
   card.append(front, fact);
   panel.append(card);
   panel.setAttribute("aria-describedby", fact.id);
+  panel.style.setProperty("--reveal-order", index);
   panel.addEventListener("click", () => changePanel(index));
 });
 
+replayButton.hidden = false;
+replayButton.addEventListener("click", playPanorama);
+panoramaReturn.addEventListener("click", () => {
+  returnToPhotos();
+  panels[0].focus({ preventScroll: true });
+});
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const threshold = 0.32;
+  setGalleryPhase("waiting");
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.intersectionRatio >= threshold)) return;
+    observer.disconnect();
+    if (sequence === 0) playPanorama();
+  }, { threshold });
+  observer.observe(stage);
+} else {
+  setGalleryPhase("photos");
+}
+
+if ("ResizeObserver" in window) {
+  const observer = new ResizeObserver(() => {
+    if (gallery.dataset.phase === "panorama") paintPanorama(visibleImages());
+  });
+  observer.observe(stage);
+}
+
 autoButton.addEventListener("click", () => {
   if (autoMode) {
-    autoMode.controller.abort();
-    clearInterval(autoMode.timer);
-    autoMode = null;
-    autoButton.setAttribute("aria-pressed", "false");
+    stopAutoMode();
     return;
   }
 
+  returnToPhotos();
   const controller = new AbortController();
   let previousPanel;
   const advance = () => {
@@ -231,6 +367,7 @@ autoButton.addEventListener("click", () => {
 
 document.querySelector("#shuffle").addEventListener("click", () => {
   if (updating) return;
+  returnToPhotos();
   const next = [];
   for (const photo of displayed) {
     next.push(choosePhoto([...next, photo]));

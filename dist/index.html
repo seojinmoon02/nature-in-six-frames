@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="landing-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,29 +7,29 @@
   <meta name="description" content="THESETT(데셑)은 일하는 환경과 마음가짐을 정돈하는 브랜드입니다. 자연에서 영감을 얻은 키트와 모듈러 제품으로 나만의 작업 기반을 만드세요.">
   <title>THESETT — 데셑</title>
   <link rel="preload" href="./fonts/thesett-base-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./brand.css?v=cover-intro-black">
-  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./brand.css?v=panorama">
+  <link rel="stylesheet" href="./gallery.css?v=panorama">
   <script defer src="./cover.js?v=cover-intro"></script>
-  <script defer src="./gallery.js"></script>
+  <script defer src="./gallery.js?v=panorama"></script>
 </head>
 <body>
+  <header class="cover-header">
+    <details class="cover-menu">
+      <summary aria-label="메뉴">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="주 메뉴">
+        <a href="#nature">Nature</a>
+        <a href="./type/index.html">Typeface</a>
+      </nav>
+    </details>
+    <a class="cover-mark" href="./index.html" aria-label="데셑 홈">
+      <img src="./images/thesett-mark.svg" width="112" height="60" alt="">
+    </a>
+  </header>
   <main>
     <section class="hero" aria-labelledby="home-title">
       <img class="hero-image" src="./images/thesett-landscape.webp" width="1672" height="941" alt="흐릿한 초원에 서 있는 아카시아 나무" fetchpriority="high">
-      <header class="cover-header">
-        <details class="cover-menu">
-          <summary aria-label="메뉴">
-            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-          </summary>
-          <nav aria-label="주 메뉴">
-            <a href="#nature">Nature</a>
-            <a href="./type/index.html">Typeface</a>
-          </nav>
-        </details>
-        <a class="cover-mark" href="./index.html" aria-label="데셑 홈">
-          <img src="./images/thesett-mark.svg" width="112" height="60" alt="">
-        </a>
-      </header>
       <h1 id="home-title" class="hero-wordmark" lang="en" aria-label="the sett">
         <span class="hero-wordmark-outline" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3894 750" focusable="false">
@@ -62,13 +62,18 @@
           <p>자신만의 자연을 조합해보새요.</p>
         </div>
         <div class="gallery" aria-labelledby="nature-title">
-          <div class="photos">
-            <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.jpg" alt="" loading="lazy"></button>
-            <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.jpg" alt="" loading="lazy"></button>
-            <button type="button" class="photo" aria-label="물결 사진 바꾸기"><img src="./images/ripples.jpg" alt="" loading="lazy"></button>
-            <button type="button" class="photo" aria-label="아카시아 사진 바꾸기"><img src="./images/acacia.jpg" alt="" loading="lazy"></button>
-            <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.jpg" alt="" loading="lazy"></button>
-            <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.jpg" alt="" loading="lazy"></button>
+          <div class="gallery-stage">
+            <div class="photos">
+              <button type="button" class="photo" aria-label="들꽃 사진 바꾸기"><img src="./images/wildflowers.jpg" alt="" loading="lazy"></button>
+              <button type="button" class="photo" aria-label="얼룩말 사진 바꾸기"><img src="./images/zebras.jpg" alt="" loading="lazy"></button>
+              <button type="button" class="photo" aria-label="물결 사진 바꾸기"><img src="./images/ripples.jpg" alt="" loading="lazy"></button>
+              <button type="button" class="photo" aria-label="아카시아 사진 바꾸기"><img src="./images/acacia.jpg" alt="" loading="lazy"></button>
+              <button type="button" class="photo" aria-label="자작나무 숲 사진 바꾸기"><img src="./images/birches.jpg" alt="" loading="lazy"></button>
+              <button type="button" class="photo" aria-label="암사자 사진 바꾸기"><img src="./images/lioness.jpg" alt="" loading="lazy"></button>
+            </div>
+            <button type="button" class="panorama-return" aria-label="사진 조각으로 돌아가기" hidden>
+              <canvas class="gallery-panorama" aria-hidden="true"></canvas>
+            </button>
           </div>
           <div class="controls" role="group" aria-label="사진 조작">
             <button type="button" id="auto" aria-label="자동 모드" aria-pressed="false">
@@ -80,6 +85,12 @@
             <button type="button" id="shuffle" aria-label="전체 섞기">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M3 6h2.5c1.65 0 2.88.91 4.02 2.52M3 18h2.5c2.28 0 3.82-1.74 5.35-4.43l2.3-4.14C14.68 6.74 16.22 6 18.5 6H21m-3-3 3 3-3 3m-4.8 5.7C14.74 17 16.3 18 18.5 18H21m-3-3 3 3-3 3"/>
+              </svg>
+            </button>
+            <button type="button" id="panorama-replay" aria-label="파노라마 모션 재생" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="6" width="19" height="12" rx="1"/>
+                <path d="m3 15 4-4 4 4 4.5-5 5.5 6"/>
               </svg>
             </button>
           </div>

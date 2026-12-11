@@ -1,14 +1,93 @@
 .gallery {
+  --reveal-step: 165ms;
+  --reveal-duration: 520ms;
+  --merge-duration: 850ms;
   position: relative;
   isolation: isolate;
   display: grid;
   gap: .65rem;
 }
 
+.gallery-stage {
+  position: relative;
+}
+
 .photos {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   height: clamp(15rem, 23vw, 18rem);
+}
+
+.gallery[data-phase="waiting"] .photos,
+.gallery[data-phase="panorama"] .photos {
+  visibility: hidden;
+}
+
+.gallery[data-phase="revealing"] .photos {
+  gap: clamp(.125rem, .65vw, .5rem);
+}
+
+.gallery[data-phase="merging"] .photos {
+  gap: 0;
+  transition: gap var(--merge-duration) cubic-bezier(.3, 0, .2, 1);
+}
+
+.gallery[data-phase="revealing"] .photo {
+  animation: reveal-photo var(--reveal-duration) cubic-bezier(.2, .7, .35, 1)
+    calc(var(--reveal-order, 0) * var(--reveal-step)) both;
+}
+
+@keyframes reveal-photo {
+  from {
+    opacity: 0;
+    transform: perspective(850px) rotateY(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(850px) rotateY(0);
+  }
+}
+
+.panorama-return {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panorama-return[hidden] {
+  display: none;
+}
+
+.gallery[data-phase="merging"] .panorama-return {
+  pointer-events: none;
+  animation: reveal-panorama var(--merge-duration) ease-in-out both;
+}
+
+@keyframes reveal-panorama {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.panorama-return:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+.gallery-panorama {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1);
 }
 
 @media (max-width: 42rem) {
@@ -99,10 +178,10 @@
 .photo img[src$="/hippos.jpg"] { object-position: 72% center; }
 
 @media (hover: hover) {
-  .photo:hover .photo-card { transform: rotateY(180deg); }
+  .photo:enabled:hover .photo-card { transform: rotateY(180deg); }
 }
 
-.photo:focus-visible .photo-card { transform: rotateY(180deg); }
+.photo:enabled:focus-visible .photo-card { transform: rotateY(180deg); }
 
 .photo:focus-visible {
   z-index: 1;
@@ -130,6 +209,8 @@
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
+.controls button[hidden] { display: none; }
+
 .controls button[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
@@ -137,7 +218,7 @@
 }
 
 @media (hover: hover) {
-  .controls button:hover {
+  .controls button:enabled:hover {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
@@ -167,5 +248,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery[data-phase="revealing"] .photo,
+  .gallery[data-phase="merging"] .panorama-return { animation: none; }
   * { transition-duration: 0s !important; }
 }
