@@ -117,7 +117,7 @@ button, textarea, input { font: inherit; }
   align-items: start;
   gap: .5rem;
   padding-inline: clamp(.875rem, 2.45vw, 3.5rem);
-  color: #9b201e;
+  color: #000;
   font-size: clamp(.75rem, .95vw, 1rem);
   line-height: 1.35;
 }
