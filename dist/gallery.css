@@ -103,6 +103,8 @@
 
 .nature-sky {
   z-index: 4;
+  color-scheme: only light;
+  forced-color-adjust: none;
   /* Skyline traced against the centered 4:1 crop of thesett-valley.png. */
   clip-path: polygon(
     0 0, 100% 0, 100% 33.89%, 98.54% 32.5%, 96.53% 30.83%,
@@ -138,22 +140,20 @@
 .nature-moon {
   position: absolute;
   aspect-ratio: 1;
-  border-radius: 50%;
+  overflow: visible;
 }
 
 .nature-sun {
   top: 5%;
   left: 90.5%;
   width: clamp(.6rem, 2.55vw, 3rem);
-  background: radial-gradient(circle at 44% 40%, #fff 45%, #ece9e5 82%);
-  box-shadow: 0 0 .45rem #413e3e66, 0 0 .9rem #fff9;
+  filter: drop-shadow(0 0 .25rem #6668);
 }
 
 .nature-moon {
   top: 5%;
   left: 94.3%;
   width: clamp(.56rem, 2.45vw, 2.9rem);
-  background: radial-gradient(circle at 68% 32%, transparent 52%, #f4f3f2 53%);
   filter: drop-shadow(0 0 .3rem #fff8);
   transform: translate3d(-18%, var(--below-skyline), 0);
 }
