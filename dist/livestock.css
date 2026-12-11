@@ -14,7 +14,7 @@
   --graze-head: polygon(65% 0, 100% 0, 100% 100%, 79% 100%, 76% 75%, 73% 66%, 66% 63%, 66% 38%);
   left: 38%;
   bottom: 7%;
-  width: clamp(.875rem, 3.35%, 3rem);
+  width: clamp(1rem, 3.95%, 3.8rem);
 }
 
 .nature-horse {
@@ -26,42 +26,31 @@
   --graze-head: polygon(0 0, 36% 0, 36% 18%, 33% 31%, 33% 42%, 27% 49%, 21% 60%, 19% 100%, 0 100%);
   left: 51%;
   bottom: 5%;
-  width: clamp(1rem, 3.65%, 3.35rem);
+  width: clamp(1.125rem, 4.25%, 4.15rem);
 }
 
-.nature-cow--left {
+.nature-cow--distant {
   --graze-period: 6.7s;
   --graze-delay: -2.8s;
-  left: 26.25%;
-  bottom: 4%;
-  width: clamp(.75rem, 2.85%, 2.65rem);
+  left: 23.5%;
+  bottom: 36.5%;
+  width: clamp(.4rem, 1.35%, 1.45rem);
   transform: translateX(-50%) scaleX(-1);
 }
 
-.nature-cow--right {
-  --graze-period: 7.9s;
-  --graze-delay: -5.9s;
-  left: 44.5%;
-  bottom: 8.5%;
-  width: clamp(.7rem, 2.65%, 2.45rem);
-  transform: translateX(-50%) scaleX(-1);
-}
-
-.nature-horse--left {
+.nature-horse--distant {
   --graze-period: 8.4s;
   --graze-delay: -6.5s;
-  left: 32%;
-  bottom: 5.5%;
-  width: clamp(.825rem, 2.95%, 2.75rem);
+  left: 91.5%;
+  bottom: 31.5%;
+  width: clamp(.475rem, 1.55%, 1.65rem);
+  transform: translateX(-50%) scaleX(-1);
 }
 
-.nature-horse--right {
-  --graze-period: 6.5s;
-  --graze-delay: -1.6s;
-  left: 56.75%;
-  bottom: 7.2%;
-  width: clamp(.825rem, 2.75%, 2.55rem);
-  transform: translateX(-50%) scaleX(-1);
+.nature-cow--distant,
+.nature-horse--distant {
+  filter: grayscale(1) contrast(.82) brightness(.88) blur(.18px);
+  opacity: .85;
 }
 
 .nature-grazer-body {

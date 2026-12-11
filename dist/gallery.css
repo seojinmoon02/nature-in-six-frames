@@ -1,12 +1,16 @@
 .nature-scene {
   --tile-width: min(84%, 65rem);
   --merge-width: calc((100% + var(--tile-width)) / 2);
+  --tile-feather: clamp(.4375rem, 2.2vw, 2.25rem);
+  --scene-side-feather: clamp(.75rem, 4vw, 4rem);
+  --scene-end-feather: clamp(.375rem, 1.4vw, 1.5rem);
   --reveal-step: 125ms;
   --reveal-duration: 520ms;
   --frame-duration: 480ms;
   --merge-duration: 880ms;
   --dissolve-duration: 1000ms;
   --day-night-duration: 20s;
+  --below-skyline: max(320%, 9vw);
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -48,6 +52,14 @@
   opacity: 0;
 }
 
+.nature-tiles,
+.nature-blend {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 var(--scene-side-feather), #000 calc(100% - var(--scene-side-feather)), transparent),
+    linear-gradient(180deg, transparent, #000 var(--scene-end-feather), #000 calc(100% - var(--scene-end-feather)), transparent);
+  mask-composite: intersect;
+}
+
 .nature-tiles img,
 .nature-panorama {
   display: block;
@@ -55,6 +67,12 @@
   height: 100%;
   object-fit: cover;
   filter: grayscale(1);
+}
+
+.nature-tiles img + img {
+  width: calc(100% + var(--tile-feather));
+  margin-inline-start: calc(-1 * var(--tile-feather));
+  mask-image: linear-gradient(90deg, transparent, #000 var(--tile-feather));
 }
 
 .nature-blend {
@@ -68,7 +86,8 @@
 .nature-panorama { z-index: 3; }
 
 .nature-life,
-.nature-nightfall {
+.nature-nightfall,
+.nature-sky {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -82,10 +101,8 @@
   opacity: 0;
 }
 
-.nature-night-sky {
-  position: absolute;
-  inset: 0;
-  background: #000;
+.nature-sky {
+  z-index: 4;
   /* Skyline traced against the centered 4:1 crop of thesett-valley.png. */
   clip-path: polygon(
     0 0, 100% 0, 100% 33.89%, 98.54% 32.5%, 96.53% 30.83%,
@@ -108,6 +125,37 @@
     20.28% 4.44%, 19.38% 3.33%, 17.71% 3.06%, 16.11% 2.5%,
     14.93% 1.39%, 14.03% 0
   );
+}
+
+.nature-night-sky {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+.nature-sun,
+.nature-moon {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.nature-sun {
+  top: 5%;
+  left: 90.5%;
+  width: clamp(.6rem, 2.55vw, 3rem);
+  background: radial-gradient(circle at 44% 40%, #fff 45%, #ece9e5 82%);
+  box-shadow: 0 0 .45rem #413e3e66, 0 0 .9rem #fff9;
+}
+
+.nature-moon {
+  top: 5%;
+  left: 94.3%;
+  width: clamp(.56rem, 2.45vw, 2.9rem);
+  background: radial-gradient(circle at 68% 32%, transparent 52%, #f4f3f2 53%);
+  filter: drop-shadow(0 0 .3rem #fff8);
+  transform: translate3d(-18%, var(--below-skyline), 0);
 }
 
 .nature-star {
@@ -174,7 +222,7 @@
     opacity: 1;
   }
 
-  .nature-scene[data-phase]:not([data-phase="panorama"]) .nature-life {
+  .nature-scene[data-phase]:not([data-phase="panorama"]) :is(.nature-life, .nature-sky) {
     visibility: hidden;
   }
 
@@ -211,12 +259,12 @@
 
   .nature-scene[data-phase="panorama"] .nature-life {
     animation: nature-life-reveal .7s ease-out both,
-      nature-life-tone var(--day-night-duration) step-end infinite;
+      nature-life-tone var(--day-night-duration) ease-in-out infinite;
   }
 
   .nature-scene[data-phase="panorama"] .nature-flock {
     animation: nature-flight 22s linear .6s both,
-      nature-flock-tone var(--day-night-duration) step-end infinite;
+      nature-flock-tone var(--day-night-duration) ease-in-out infinite;
   }
 
   .nature-scene[data-phase="panorama"] .nature-bird-wing {
@@ -226,8 +274,21 @@
   .nature-scene[data-phase="panorama"] .nature-bird:nth-child(2) .nature-bird-wing { animation-delay: -.3s; }
   .nature-scene[data-phase="panorama"] .nature-bird:nth-child(3) .nature-bird-wing { animation-delay: -.6s; }
 
-  .nature-scene[data-phase="panorama"] .nature-nightfall {
-    animation: nature-day-night var(--day-night-duration) step-end infinite;
+  .nature-scene[data-phase="panorama"] :is(.nature-nightfall, .nature-night-sky) {
+    animation: nature-day-night var(--day-night-duration) ease-in-out infinite;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-sky {
+    animation: nature-life-reveal .7s ease-out both;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-sun {
+    animation: nature-first-sunrise 1.6s ease-out both,
+      nature-sun-path var(--day-night-duration) ease-in-out infinite;
+  }
+
+  .nature-scene[data-phase="panorama"] .nature-moon {
+    animation: nature-moon-path var(--day-night-duration) ease-in-out infinite;
   }
 
   .nature-scene[data-phase="panorama"] .nature-star {
@@ -269,18 +330,38 @@
 }
 
 @keyframes nature-day-night {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
+  0%, 35%, 100% { opacity: 0; }
+  50%, 85% { opacity: 1; }
 }
 
 @keyframes nature-life-tone {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(.54); }
+  0%, 35%, 100% { filter: brightness(1); }
+  50%, 85% { filter: brightness(.54); }
 }
 
 @keyframes nature-flock-tone {
-  0%, 100% { color: #292929; }
-  50% { color: #919191; }
+  0%, 35%, 100% { color: #292929; }
+  50%, 85% { color: #919191; }
+}
+
+/* Both disks pass below the clipped skyline between their appearances. */
+@keyframes nature-first-sunrise {
+  from { top: 41%; }
+  to { top: 5%; }
+}
+
+@keyframes nature-sun-path {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(22%, 0, 0); }
+  50% { transform: translate3d(37%, var(--below-skyline), 0); }
+  84% { transform: translate3d(-20%, var(--below-skyline), 0); }
+}
+
+@keyframes nature-moon-path {
+  0%, 42%, 100% { transform: translate3d(-18%, var(--below-skyline), 0); }
+  58% { transform: translate3d(0, 0, 0); }
+  83% { transform: translate3d(22%, 0, 0); }
+  96% { transform: translate3d(38%, var(--below-skyline), 0); }
 }
 
 @keyframes nature-star-twinkle {
