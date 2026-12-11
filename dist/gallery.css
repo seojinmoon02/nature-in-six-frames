@@ -1,6 +1,5 @@
 .nature-scene {
   --tile-width: min(100% - clamp(1rem, 5vw, 5rem), 65rem);
-  --tile-gap: clamp(.125rem, .65vw, .5rem);
   --reveal-step: 125ms;
   --reveal-duration: 520ms;
   --frame-duration: 480ms;
@@ -9,7 +8,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: clamp(10rem, 25vw, 26rem);
+  height: 25vw;
   margin-block: clamp(4rem, 8vw, 8rem);
   scroll-margin-top: 2rem;
   overflow: hidden;
@@ -44,7 +43,6 @@
   display: grid;
   width: var(--tile-width);
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--tile-gap);
   opacity: 0;
 }
 
@@ -93,8 +91,7 @@
 
   .nature-scene[data-phase="merging"] .nature-tiles {
     width: 100%;
-    gap: 0;
-    transition: width var(--merge-duration) ease-in-out, gap var(--merge-duration) ease-in-out;
+    transition: width var(--merge-duration) ease-in-out;
   }
 
   .nature-scene[data-phase="merging"] .nature-blend {
